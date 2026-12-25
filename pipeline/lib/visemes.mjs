@@ -7,6 +7,9 @@ const MAP = [
   [/^(th)/, 'L'], [/^(ch|sh)/, 'etc'], [/^(oo|ou|ew)/, 'U'], [/^(ee|ea)/, 'E'],
   [/^[mbp]/, 'MBP'], [/^[fv]/, 'FV'], [/^[a]/, 'AI'], [/^[i]/, 'AI'], [/^[e]/, 'E'],
   [/^[o]/, 'O'], [/^[u]/, 'U'], [/^[l]/, 'L'], [/^[wq]/, 'WQ'], [/^[a-z]/, 'etc'],
+  // Cyrillic (Mongolian, Russian ...)
+  [/^[мбп]/, 'MBP'], [/^[фв]/, 'FV'], [/^[ая]/, 'AI'], [/^[эеийы]/, 'E'],
+  [/^[оөё]/, 'O'], [/^[уүю]/, 'U'], [/^[л]/, 'L'], [/^[а-яёөү]/, 'etc'],
 ];
 
 export function alignmentToVisemes(alignment) {

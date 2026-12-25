@@ -26,7 +26,7 @@ const GAP = 0.35; // seconds of silence between lines
 
 requireApproved(slug, 'visual');
 
-const { body } = parseFrontmatter(fs.readFileSync(abs(stage('approved').file(slug)), 'utf8'));
+const { data: meta, body } = parseFrontmatter(fs.readFileSync(abs(stage('approved').file(slug)), 'utf8'));
 const lines = parseScript(body);
 if (!lines.length) { console.error('No dialogue lines found. Lines look like  NAME: text'); process.exit(1); }
 
@@ -41,7 +41,10 @@ if (missing.length) {
 
 const key = process.env.ELEVENLABS_API_KEY;
 if (!mock && !key) { console.error('Set ELEVENLABS_API_KEY in .env (see .env.example), or use --mock.'); process.exit(1); }
-const model = process.env.ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2';
+// Per-script settings in the approved script's frontmatter win over .env:
+//   voice_model: eleven_v4     lang: mn
+const model = meta.voice_model || process.env.ELEVENLABS_MODEL_ID || 'eleven_multilingual_v2';
+const lang = meta.lang || null;
 
 const dir = abs(`05_voice/${slug}`);
 fs.mkdirSync(dir, { recursive: true });
@@ -55,7 +58,7 @@ async function tts(line) {
   const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${c.voice_id}/with-timestamps?output_format=mp3_44100_128`, {
     method: 'POST',
     headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, model_id: model, voice_settings: c.voice_settings }),
+    body: JSON.stringify({ text, model_id: model, voice_settings: c.voice_settings, ...(lang && { language_code: lang }) }),
   });
   if (!res.ok) throw new Error(`ElevenLabs ${res.status}: ${await res.text()}`);
   const j = await res.json();
@@ -99,7 +102,7 @@ for (let i = 0; i < lines.length; i++) {
   t += dur + GAP;
 }
 
-const manifest = { status: 'review', mock, model: mock ? 'mock' : model, duration: +(t + 0.5).toFixed(3), lines: entries };
+const manifest = { status: 'review', mock, model: mock ? 'mock' : model, lang, duration: +(t + 0.5).toFixed(3), lines: entries };
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
 console.log(`\nWrote 05_voice/${slug}/ (${entries.length} lines, ${manifest.duration}s).`);
 console.log(`Listen to the takes. Redo one with  npm run voice -- ${slug} --line N`);

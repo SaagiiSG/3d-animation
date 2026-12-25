@@ -2,6 +2,8 @@
 title: {{TITLE}}
 status: draft
 created: {{DATE}}
+lang: en
+voice_model: eleven_v4
 ---
 # {{TITLE}}
 
