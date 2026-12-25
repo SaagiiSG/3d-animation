@@ -41,4 +41,7 @@ Notes:
   - Two-shots stack: orb in the top third, DEV in the bottom. Side-by-side doesn't fit.
   - Keep faces and key action in the middle 60% of the height. Captions and the app UI sit at the top and bottom.
   - Closer shots than you think. Wide shots read tiny on a phone.
-- DEV is a human character: the hardest asset. Options: a stylised low-poly rig from library/, a Mixamo character, or keep everyone as blobby toy characters (DEV as a bigger blob with glasses).
+- Characters: **stylised toy blobs** (decided). Built in code: `library/characters/toy-blobs.js` (`makeOrb`, `makeDev`).
+  - OPUS: small floating glowing orb, warm peach, smug half-lidded eyes, soft halo, it lights what's near it.
+  - DEV: big tired blob in a blue hoodie, thick round glasses, messy tuft, lit from below by the laptop.
+  - Look test: ![](lookdev-toy-blobs.png)  (placeholder look; colours, sizes and faces are yours to change)
