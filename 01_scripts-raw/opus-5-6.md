@@ -1,10 +1,11 @@
 ---
 title: Opus 5.6 — Кодын үер
-status: draft
+status: approved
 created: 2026-12-25
 lang: mn
 voice_model: eleven_v4
 note: Unofficial fan animation. No Anthropic logos or brand art; facts from public launch coverage (see bottom).
+approved: 2026-12-25
 ---
 # Opus 5.6 — Кодын үер (Code Flood)
 

@@ -98,11 +98,12 @@ for (let i = 0; i < lines.length; i++) {
     console.log('ok');
   }
   const dur = alignment.character_end_times_seconds.at(-1);
+  t += line.pauseBefore || 0;
   entries.push({ id, ...line, audio: `${id}.mp3`, visemes: `${id}.visemes.json`, start: +t.toFixed(3), end: +(t + dur).toFixed(3) });
   t += dur + GAP;
 }
 
-const manifest = { status: 'review', mock, model: mock ? 'mock' : model, lang, duration: +(t + 0.5).toFixed(3), lines: entries };
+const manifest = { status: 'review', mock, model: mock ? 'mock' : model, lang, duration: +(t + Number(meta.voice_tail || 0.5)).toFixed(3), lines: entries };
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
 console.log(`\nWrote 05_voice/${slug}/ (${entries.length} lines, ${manifest.duration}s).`);
 console.log(`Listen to the takes. Redo one with  npm run voice -- ${slug} --line N`);
