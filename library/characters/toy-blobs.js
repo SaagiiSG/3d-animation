@@ -70,14 +70,16 @@ export function makeOrb(THREE, { color = '#ffd6a8', glow = '#ffb36b' } = {}) {
   m.mouth.position.x = 0.03; // slightly off-centre = smirk
   body.add(m.mouth);
   eyes.setLids(0.5); eyes.setTilt(0.18); // default: smug
+  let glowK = 1;
   return {
     root, body, halo, light,
+    setGlow(v) { glowK = v; bodyMat.emissiveIntensity = 1.4 * v; },
     setMouth: m.set, setBlink: eyes.setBlink, setLids: eyes.setLids, setTilt: eyes.setTilt, look: eyes.look,
     update(t) {
       body.position.y = Math.sin(t * 2.2) * 0.06;
       halo.position.y = body.position.y;
-      halo.scale.setScalar(2.2 * (1 + Math.sin(t * 3.1) * 0.05));
-      light.intensity = 6 + Math.sin(t * 3.1) * 0.8;
+      halo.scale.setScalar(2.2 * glowK * (1 + Math.sin(t * 3.1) * 0.05));
+      light.intensity = (6 + Math.sin(t * 3.1) * 0.8) * glowK;
     },
   };
 }
@@ -127,9 +129,29 @@ export function makeDev(THREE, { color = '#7f9cc9', skin = '#f1c9a5' } = {}) {
   head.add(bridge);
   const m = makeMouth(THREE, { width: 0.11, y: -0.22, z: 0.5 });
   head.add(m.mouth);
+  // floating toy hands (Rayman-style), positioned in root space
+  const hands = [-1, 1].map(side => {
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 16), skinMat);
+    h.position.set(side * 0.78, 0.85, 0.15);
+    root.add(h);
+    return h;
+  });
+  // blush
+  const blushMat = new THREE.MeshBasicMaterial({ color: '#ff6f7d', transparent: true, opacity: 0, depthWrite: false });
+  [-0.3, 0.3].forEach(x => {
+    const b = new THREE.Mesh(new THREE.CircleGeometry(0.09, 24), blushMat);
+    b.position.set(x, -0.15, 0.47); b.rotation.y = x * 0.9; b.scale.y = 0.6;
+    head.add(b);
+  });
+  // smile: an arc that replaces the round mouth
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.018, 8, 24, Math.PI), ink(THREE));
+  smile.position.set(0, -0.19, 0.5); smile.rotation.set(-0.3, 0, Math.PI); smile.scale.setScalar(0.001);
+  head.add(smile);
   eyes.setLids(0.3); // default: tired
   return {
-    root, body, head,
+    root, body, head, hands,
+    setBlush(v) { blushMat.opacity = v * 0.7; },
+    setSmile(v) { smile.scale.setScalar(Math.max(0.001, v)); m.mouth.visible = v < 0.5; },
     setMouth: m.set, setBlink: eyes.setBlink, setLids: eyes.setLids, setTilt: eyes.setTilt, look: eyes.look,
     update(t) {
       head.position.y = 1.85 + Math.sin(t * 1.6) * 0.015;
