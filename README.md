@@ -29,6 +29,9 @@ cp .env.example .env
 
 Then put your ElevenLabs key in `.env`. You also need `ffmpeg` installed for exports.
 
+In a Claude Code cloud session the key lives in the environment as a network secret (never in the repo):
+`.env` holds `ELEVENLABS_API_KEY=proxy-injected` and the proxy swaps in the real key.
+
 ## The flow
 
 | # | You do | Command to move on |

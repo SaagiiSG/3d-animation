@@ -4,7 +4,15 @@
 //   --line N  re-do only line N (keeps the rest)  -- use it when one take sounds off
 //   --mock    no API call: silent audio + fake timings, to test the pipeline without credits
 import fs from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
+
+// Node's built-in fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY=1 is set at startup.
+// Behind a proxy (e.g. Claude Code cloud sessions) re-run this script with it on.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const r = spawnSync(process.execPath, ['--disable-warning=UNDICI-EHPA', ...process.argv.slice(1)],
+    { stdio: 'inherit', env: { ...process.env, NODE_USE_ENV_PROXY: '1' } });
+  process.exit(r.status ?? 1);
+}
 import { abs, stage, slugArg, requireApproved, parseFrontmatter, loadEnv } from './lib/project.mjs';
 import { parseScript } from './lib/script-parser.mjs';
 import { alignmentToVisemes } from './lib/visemes.mjs';
