@@ -1,0 +1,6 @@
+node_modules/
+.env
+07_exports/**/*.mp4
+07_exports/**/frames/
+!07_exports/.gitkeep
+.DS_Store

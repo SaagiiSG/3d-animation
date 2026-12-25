@@ -1,0 +1,42 @@
+{
+  "status": "approved",
+  "mock": true,
+  "model": "mock",
+  "duration": 7.055,
+  "lines": [
+    {
+      "id": "line-001",
+      "scene": 1,
+      "character": "NARRATOR",
+      "direction": "",
+      "text": "This is where the story starts.",
+      "audio": "line-001.mp3",
+      "visemes": "line-001.visemes.json",
+      "start": 0.5,
+      "end": 2.515
+    },
+    {
+      "id": "line-002",
+      "scene": 1,
+      "character": "HERO",
+      "direction": "curious",
+      "text": "Wait... what is this place?",
+      "audio": "line-002.mp3",
+      "visemes": "line-002.visemes.json",
+      "start": 2.865,
+      "end": 4.62
+    },
+    {
+      "id": "line-003",
+      "scene": 2,
+      "character": "HERO",
+      "direction": "",
+      "text": "Okay. I get it now.",
+      "audio": "line-003.mp3",
+      "visemes": "line-003.visemes.json",
+      "start": 4.97,
+      "end": 6.205
+    }
+  ],
+  "approved": "2026-12-25"
+}
