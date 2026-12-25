@@ -1,51 +1,60 @@
 ---
-title: Opus 5.6 — Шинэ оюун
+title: Opus 5.6 — Кодын үер
 status: draft
 created: 2026-12-25
 lang: mn
 voice_model: eleven_v4
 note: Unofficial fan animation. No Anthropic logos or brand art; facts from public launch coverage (see bottom).
 ---
-# Opus 5.6 — Шинэ оюун
+# Opus 5.6 — Кодын үер (Code Flood)
 
-Logline: Жижиг гэрэлт бөмбөлөг сэрээд, өөрийнхөө шинэ чадваруудыг нэг нэгээр нь нээнэ.
-(A small glowing orb wakes up and discovers its new abilities one by one.)
-Length target: ~45 sec. On-screen text stays in Latin: "Opus 5.6". Spoken lines spell the name out so the voice reads it right.
+Logline: A tired dev's laptop explodes into a flood of code, and out pops a tiny, smug glowing orb that fixes everything and won't stop being smug about it.
+Tone: two-hander comedy, no narrator. Fast cuts, ~35 sec. Title card only at the very end.
 
-## Scene 1 - Сэрэх (Waking up)
-Dark empty space. A tiny warm light flickers, then opens into a glowing orb with two eyes.
-On-screen: "2026.12.21"
+## Scene 1 - HOOK (0-3 sec) - Laptop explodes
+0.0s  Extreme close-up: a coffee mug. Calm. Then it starts to vibrate.
+0.5s  Hard cut, wide shot: the laptop screen BULGES out like a balloon. Cracks spread across the glass.
+1.0s  The screen bursts. A tidal wave of glowing code blocks floods out and fills the room to the ceiling in one second.
+1.5s  DEV is frozen in his chair, buried up to the neck, still holding the coffee. One code block lands in it. Plop.
+2.0s  DEV screams.
 
-NARRATOR: Хоёр мянга хорин зургаан оны арванхоёрдугаар сарын хорин нэгэн. Шинэ оюун ухаан сэрлээ.
-OPUS (сониуч): Сайн байна уу? Би Опус тав цэг зургаа.
+DEV (айсан): Юу болоод байна аа?!
 
-## Scene 2 - Код (Coding)
-Messy code blocks rain down and pile up crooked. Opus pulls them into a neat, glowing tower.
+## Scene 2 - The orb
+A tiny glowing orb pops out of the top of the pile like a gopher. Chill. Looks around.
 
-NARRATOR: Энэ бол Антропикийн хамгийн ухаалаг Опус загвар.
-OPUS (итгэлтэй): Код бичих, алдаа засах... Надад өгөөрэй.
-NARRATOR: Удаан үргэлжлэх том ажлыг ч эхнээс нь дуустал хийж чадна.
+OPUS (тайван): Тайвшир. Энэ чинь чиний код.
+DEV: Миний код ийм их байсан юм уу?!
+OPUS: Тийм. Алдаатай нь бүгд.
+Orb flicks its eyes. Every block flies up and snaps into a perfect glowing tower. DEV drops to the floor. Thud.
+OPUS (бардам): Одоо бол ажилладаг.
 
-## Scene 3 - Харах (Vision)
-Photos, charts and paper documents float in. Opus's eyes scan them with a soft beam.
+## Scene 3 - The napkin (vision)
+DEV, still on the floor, holds up a crumpled napkin with a terrible pen sketch on it. The orb leans in, scan-beam eyes.
 
-OPUS (гайхсан): Зураг, график, бичиг баримт... Би одоо илүү сайн харж байна.
+DEV: За тэгвэл... энийг уншаад үз.
+OPUS: Гурван сервер, нэг өгөгдлийн сан... тэгээд энэ муур уу?
+DEV (ичсэн): Тийм. Миний муур.
 
-## Scene 4 - 3D бүтээл (3D builds)
-Opus draws a flat line sketch in the air. It folds up into a wireframe, then a solid 3D object (a small chair).
+## Scene 4 - The chair (3D builds)
+DEV tries to sit on the code tower; it wobbles.
 
-NARRATOR: Тэгээд шинэ чадвар: гурван хэмжээст объект зохион бүтээх.
-OPUS (баяртай): Санаагаа хэлээрэй. Би түүнийг гурван хэмжээст болгоё.
+DEV: Энэ кодын овоолго дээр суухаас залхлаа.
+Orb blinks. Lines draw in the air, fold into a wireframe, go solid: a chair slides in under DEV right as he falls.
+OPUS: Сандал. Гурван хэмжээст. Боллоо.
 
-## Scene 5 - Төгсгөл (Ending)
-Camera pulls back. Hundreds of small lights around the world link up to Opus.
-On-screen: "Opus 5.6"
+## Scene 5 - Ending
+DEV, sitting, squinting at the orb.
 
-NARRATOR: Илүү ухаалаг. Үнэ нь хэвээрээ.
-OPUS: Хамтдаа юу бүтээх вэ?
+DEV: Чи ер нь хэн юм бэ?
+OPUS: Опус тав цэг зургаа. Илүү ухаалаг. Үнэ нь хэвээрээ.
+Beat. DEV leans in.
+DEV (шивнэн): ...Намайг ажлаас халах уу?
+OPUS: Үгүй ээ. Харин чи өнөөдөр гэртээ эрт харина.
+DEV slowly smiles. Cut to black. Title card: "Opus 5.6"
 
 ---
-Facts used (all public, Dec 21 2026 launch):
-- "Most intelligent Opus model yet", better at coding, professional work, vision, long-running work: anthropic.com/claude/opus
-- 3D Builds artifact type for designing 3D objects: MacRumors, Dec 21 2026
+Facts used (public, Dec 21 2026 launch):
+- Most intelligent Opus yet; better at coding and vision: anthropic.com/claude/opus
+- 3D Builds for designing 3D objects: MacRumors, Dec 21 2026
 - Same price as Opus 5.5: Android Authority / Digital Trends
