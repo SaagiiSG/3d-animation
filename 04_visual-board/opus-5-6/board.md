@@ -1,6 +1,7 @@
 ---
 title: Opus 5.6 — Кодын үер
-status: draft
+status: approved
+approved: 2026-12-25
 ---
 # Visual board: Opus 5.6 — Кодын үер
 
