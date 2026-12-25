@@ -30,8 +30,8 @@ Colour story: the room starts cold blue (code chaos). Every time OPUS fixes some
 - **Timing:** hits land on the cut. Hold 0.3–0.5s of silence after a punchline before the next line.
 
 ## Open issues from the look test
-- [ ] OPUS doesn't read as smug: the lids are the same colour as the body. Fix: a darker lid line, or flat-topped pupils.
-- [ ] DEV's eye bags are hidden behind the glasses: move them below the rims or drop them.
+- [x] OPUS smug: darker lids with an ink edge, half-shut and tilted, off-centre mouth. ![](references/lookdev-faces.png)
+- [x] DEV tired: bags moved below the glasses, heavy lids. Every character now has `setLids`, `setTilt`, `setBlink`, `look`, `setMouth` for acting.
 - [ ] Code blocks don't exist yet: glowing cubes with code-ish lines on their faces, maybe 300–800 of them using instancing. This is the hardest effect in the film.
 - [ ] Napkin sketch texture (shot 12): needs a drawing. Your hand-drawn one would be best.
 - [ ] Title card style (shot 22).

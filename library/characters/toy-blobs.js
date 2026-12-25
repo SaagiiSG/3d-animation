@@ -22,6 +22,9 @@ function makeEyes(THREE, { size, spread, y, z, white = true }) {
     // eyelid: a half-sphere cap that rotates down over the eye
     const lid = new THREE.Mesh(new THREE.SphereGeometry(size * 1.08, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), null);
     lid.rotation.x = -Math.PI / 2 - 0.2;
+    const edge = new THREE.Mesh(new THREE.TorusGeometry(size * 1.08, size * 0.12, 8, 40), ink(THREE));
+    edge.rotation.x = Math.PI / 2; // lies on the lid's rim
+    lid.add(edge);
     eye.add(lid);
     group.add(eye);
     return { eye, pupil, lid };
@@ -29,8 +32,11 @@ function makeEyes(THREE, { size, spread, y, z, white = true }) {
   return {
     group, eyes,
     setLidMaterial(m) { eyes.forEach(e => (e.lid.material = m)); },
-    setLids(v) { eyes.forEach(e => (e.lid.rotation.x = -Math.PI / 2 - 0.2 + v * 1.55)); },
+    // 0 = lid tucked behind (open), 0.5 = covers the top half, 1 = fully shut
+    setLids(v) { eyes.forEach(e => (e.lid.rotation.x = -1.77 + v * 3.34)); },
     setBlink(v) { eyes.forEach(e => (e.eye.scale.y = Math.max(0.08, 1 - v))); },
+    // tilt the eyes: + = droopy outer corners (smug/sleepy), - = angry
+    setTilt(v) { eyes.forEach((e, i) => (e.eye.rotation.z = (i ? -1 : 1) * v)); },
     look(x, y) { eyes.forEach(e => e.pupil.position.set(x * 0.04, y * 0.04, e.pupil.position.z)); },
   };
 }
@@ -58,14 +64,15 @@ export function makeOrb(THREE, { color = '#ffd6a8', glow = '#ffb36b' } = {}) {
   const light = new THREE.PointLight(glow, 6, 6, 1.6);
   root.add(light);
   const eyes = makeEyes(THREE, { size: 0.085, spread: 0.13, y: 0.06, z: 0.41, white: false });
-  eyes.setLidMaterial(bodyMat);
+  eyes.setLidMaterial(new THREE.MeshStandardMaterial({ color: '#e99a62', emissive: glow, emissiveIntensity: 0.35, roughness: 0.4 }));
   body.add(eyes.group);
   const m = makeMouth(THREE, { width: 0.07, y: -0.1, z: 0.44 });
+  m.mouth.position.x = 0.03; // slightly off-centre = smirk
   body.add(m.mouth);
-  eyes.setLids(0.45); // default: smug half-lids
+  eyes.setLids(0.5); eyes.setTilt(0.18); // default: smug
   return {
     root, body, halo, light,
-    setMouth: m.set, setBlink: eyes.setBlink, setLids: eyes.setLids, look: eyes.look,
+    setMouth: m.set, setBlink: eyes.setBlink, setLids: eyes.setLids, setTilt: eyes.setTilt, look: eyes.look,
     update(t) {
       body.position.y = Math.sin(t * 2.2) * 0.06;
       halo.position.y = body.position.y;
@@ -102,10 +109,10 @@ export function makeDev(THREE, { color = '#7f9cc9', skin = '#f1c9a5' } = {}) {
   eyes.setLidMaterial(skinMat);
   head.add(eyes.group);
   // eye bags
-  const bagMat = new THREE.MeshBasicMaterial({ color: '#c9a088' });
+  const bagMat = new THREE.MeshBasicMaterial({ color: '#a8838c' });
   [-0.19, 0.19].forEach(x => {
-    const bag = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.012, 6, 20, Math.PI), bagMat);
-    bag.position.set(x, -0.06, 0.5); bag.rotation.z = Math.PI;
+    const bag = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.007, 6, 20, Math.PI), bagMat);
+    bag.position.set(x, -0.135, 0.485); bag.rotation.set(-0.25, 0, Math.PI);
     head.add(bag);
   });
   // glasses
@@ -123,7 +130,7 @@ export function makeDev(THREE, { color = '#7f9cc9', skin = '#f1c9a5' } = {}) {
   eyes.setLids(0.3); // default: tired
   return {
     root, body, head,
-    setMouth: m.set, setBlink: eyes.setBlink, setLids: eyes.setLids, look: eyes.look,
+    setMouth: m.set, setBlink: eyes.setBlink, setLids: eyes.setLids, setTilt: eyes.setTilt, look: eyes.look,
     update(t) {
       head.position.y = 1.85 + Math.sin(t * 1.6) * 0.015;
       body.scale.y = 1 + Math.sin(t * 1.6) * 0.012; // breathing
