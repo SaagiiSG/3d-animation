@@ -6,13 +6,17 @@ import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 import { createServer } from 'vite';
 import { chromium } from 'playwright';
-import { ROOT, abs, slugArg, requireApproved } from './lib/project.mjs';
+import { ROOT, abs, slugArg, requireApproved, parseFrontmatter } from './lib/project.mjs';
 
 const slug = slugArg();
 const a = process.argv.slice(3);
 const opt = (k, d) => (a.includes(`--${k}`) ? a[a.indexOf(`--${k}`) + 1] : d);
 const preview = a.includes('--preview');
-const fps = +opt('fps', preview ? 12 : 24), W = +opt('w', preview ? 960 : 1920), H = +opt('h', preview ? 540 : 1080);
+// Frame size comes from the storyboard's "format:" (16:9 default, or 9:16 vertical). --w/--h override.
+const sbFile = abs(`03_storyboard/${slug}/storyboard.md`);
+const vertical = fs.existsSync(sbFile) && parseFrontmatter(fs.readFileSync(sbFile, 'utf8')).data.format === '9:16';
+const [fw, fh] = vertical ? [1080, 1920] : [1920, 1080];
+const fps = +opt('fps', preview ? 12 : 24), W = +opt('w', preview ? fw / 2 : fw), H = +opt('h', preview ? fh / 2 : fh);
 
 if (!preview) requireApproved(slug, 'scene'); // full renders only after you sign off the scene
 const outDir = abs(`07_exports/${slug}`);

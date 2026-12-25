@@ -9,7 +9,10 @@ import * as lipsync from './lib/lipsync.js';
 const q = new URLSearchParams(location.search);
 const slug = q.get('project');
 const exporting = q.has('export');
-const W = +(q.get('w') || 1920), H = +(q.get('h') || 1080);
+// Frame size: ?w=&h= (exporter), else the storyboard's "format: 9:16", else 16:9.
+const sb = await fetch(`/03_storyboard/${slug}/storyboard.md`).then(r => (r.ok ? r.text() : '')).catch(() => '');
+const vertical = /^format:\s*9:16\s*$/m.test(sb);
+const W = +(q.get('w') || (vertical ? 1080 : 1920)), H = +(q.get('h') || (vertical ? 1920 : 1080));
 const msg = document.getElementById('msg');
 if (exporting) document.body.classList.add('export');
 
