@@ -53,8 +53,8 @@ STOP: "Visual board" for "my-short" is draft, not approved.
 
 ## Worked example
 
-`example-short` is approved through the voice stage using **mock** (silent) audio, so you can open it in the viewer right away
-and see the lip sync drive the placeholder characters. Run `npm run voice -- example-short` with a real key to hear it.
+`example-short` is voiced with real ElevenLabs takes (George as NARRATOR, Liam as HERO) and paused at voice review.
+Open it in the viewer to hear it and watch the lip sync drive the placeholder characters.
 
 ## Honest limits
 

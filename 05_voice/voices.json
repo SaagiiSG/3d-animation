@@ -1,7 +1,17 @@
 {
   "_help": "Map each CAPS name in your scripts to an ElevenLabs voice_id. Get IDs from the Voice Library or GET https://api.elevenlabs.io/v1/voices. voice_settings is optional.",
   "cast": {
-    "NARRATOR": { "voice_id": "", "voice_settings": { "stability": 0.5, "similarity_boost": 0.75 } },
-    "HERO": { "voice_id": "" }
+    "NARRATOR": {
+      "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+      "voice_settings": {
+        "stability": 0.5,
+        "similarity_boost": 0.75
+      },
+      "_name": "George - warm storyteller"
+    },
+    "HERO": {
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "_name": "Liam - energetic"
+    }
   }
 }
