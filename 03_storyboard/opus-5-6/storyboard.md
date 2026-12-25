@@ -1,7 +1,8 @@
 ---
 title: Opus 5.6 — Кодын үер
-status: draft
+status: approved
 format: 9:16
+approved: 2026-12-25
 ---
 # Storyboard: Opus 5.6 — Кодын үер
 

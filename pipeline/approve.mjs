@@ -1,7 +1,7 @@
 // npm run approve -- <slug> <stage>
 // You run this after you've checked a stage. It marks it approved and sets up the next stage.
 import fs from 'node:fs';
-import { STAGES, abs, stage, slugArg, stageStatus, requireApproved, setFrontmatter } from './lib/project.mjs';
+import { STAGES, abs, stage, slugArg, stageStatus, requireApproved, setFrontmatter, parseFrontmatter } from './lib/project.mjs';
 import { fromTemplate } from './lib/scaffold.mjs';
 
 const slug = slugArg();
@@ -13,7 +13,9 @@ if (stageStatus(slug, key) === 'missing') { console.error(`Nothing to approve: $
 
 const file = abs(s.file(slug));
 const stamp = new Date().toISOString().slice(0, 10);
-const title = slug.replace(/-/g, ' ');
+// Use the script's own title for every later template; fall back to the slug.
+const scriptFile = abs(stage('raw').file(slug));
+const title = (fs.existsSync(scriptFile) && parseFrontmatter(fs.readFileSync(scriptFile, 'utf8')).data.title) || slug.replace(/-/g, ' ');
 
 if (file.endsWith('.json')) {
   const j = JSON.parse(fs.readFileSync(file, 'utf8'));
